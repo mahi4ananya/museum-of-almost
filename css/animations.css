@@ -1,0 +1,60 @@
+/* =========================================================
+   ANIMATIONS — slow, cinematic, and mostly unnecessary.
+   The landing sequence is the one big orchestrated moment.
+   ========================================================= */
+
+/* Landing entrance: staggered, slow reveal */
+.landing__title span { animation: title-in 2.6s var(--ease-slow) both; }
+.landing__title span:nth-child(1) { animation-delay: 0.4s; }
+.landing__title span:nth-child(2) { animation-delay: 0.9s; }
+.landing__ornament { animation: line-in 1.8s var(--ease-slow) 1.9s both; }
+.landing__subtitle { animation: fade-in 2s ease 2.3s both; }
+.btn-enter { animation: fade-in 2s ease 3s both; }
+.landing__note { animation: fade-in 2s ease 3.6s both; }
+.landing__curtain, .landing__light { animation: fade-in 3s ease both; }
+.landing__light { animation-name: fade-in, beam-drift; animation-duration: 3s, 14s; animation-delay: 0s, 3s; animation-iteration-count: 1, infinite; animation-timing-function: ease, ease-in-out; animation-direction: normal, alternate; }
+
+/* Arriving in the museum */
+.museum.is-arriving { animation: fade-in 1.8s var(--ease-slow) both; }
+.museum.is-leaving { opacity: 0; transition: opacity .9s var(--ease-slow); }
+.menu:not(.is-open) { pointer-events: none; }
+
+/* The bar climbs to 99%... and stops there, forever */
+.loadbar__fill { animation: fill-to-99 5.5s cubic-bezier(0.3, 0.7, 0.25, 1) 0.6s backwards; }
+.loadbar__fill::after { animation: ember 2.6s ease-in-out infinite; }
+.cube__label { animation: dim-pulse 3.4s ease-in-out infinite; }
+
+/* Exhibit glyph behaviours */
+.glyph--bubble .dot { animation: dot-cycle 6s ease-in-out infinite; }
+.glyph--bubble .dot:nth-child(2) { animation-delay: 0.35s; }
+.glyph--bubble .dot:nth-child(3) { animation-delay: 0.7s; }
+.glyph--square { animation: trying 9s ease-in-out infinite; }
+.glyph--elevator .glow { animation: dim-pulse 4s ease-in-out infinite; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes title-in { from { opacity: 0; letter-spacing: 0.22em; filter: blur(10px); } to { opacity: 1; letter-spacing: 0.08em; filter: blur(0); } }
+@keyframes line-in { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes beam-drift { from { transform: translateX(-1.5%); } to { transform: translateX(1.5%); } }
+@keyframes fill-to-99 { from { width: 0; } to { width: 99%; } }
+@keyframes ember { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.7); } }
+@keyframes dim-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+/* Three dots appear, pause dramatically, then vanish */
+@keyframes dot-cycle { 0%, 8% { opacity: 0; } 20%, 62% { opacity: 1; } 72%, 100% { opacity: 0; } }
+/* The almost-square keeps trying */
+@keyframes trying { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(2.2deg); } 55% { transform: rotate(-0.8deg); } 70% { transform: rotate(0.4deg); } }
+
+/* Reduced motion: everything still works, nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+  .glyph--bubble .dot { opacity: 1; }
+}
+
+/* ---------- Exhibit demos + overlays ---------- */
+@keyframes pedestal-spin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+.demo-pedestal { animation: pedestal-spin 12s linear infinite; }
+
+.exhibit-modal, .search-overlay, .exit-modal { transition: opacity .5s var(--ease-slow); }
+.exhibit-modal:not(.is-open), .search-overlay:not(.is-open), .exit-modal:not(.is-open) { pointer-events: none; }

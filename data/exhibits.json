@@ -1,0 +1,420 @@
+[
+  {
+    "id": "0000",
+    "title": "The Loading Bar Stuck at 99%",
+    "year": "2024",
+    "medium": "Digital sculpture in light",
+    "duration": "Indefinite",
+    "outcome": "99%",
+    "category": "Almost Finished",
+    "description": "A loading bar that has never reached the end, and has been very calm about it.",
+    "interaction": "loading"
+  },
+  {
+    "id": "0001",
+    "title": "The Unsent Typing Bubble",
+    "year": "2026",
+    "medium": "Digital Interaction",
+    "duration": "3 minutes",
+    "outcome": "None",
+    "category": "Almost Sent",
+    "description": "Three dots that almost became a message.",
+    "interaction": "typing",
+    "image": "assets/images/unsent-message-exhibit.png"
+  },
+  {
+    "id": "0002",
+    "title": "The Elevator Button That Was Already Pressed",
+    "year": "2025",
+    "medium": "Found object, backlit plastic",
+    "duration": "1 minute 40 seconds",
+    "outcome": "The elevator arrived anyway",
+    "category": "Almost Necessary",
+    "description": "It glows faintly, for reasons it declines to share.",
+    "interaction": "elevator",
+    "image": "assets/images/elevator-button-exhibit.png",
+    "imageAlt": "A glowing antique elevator button inside a dark museum display."
+  },
+  {
+    "id": "0003",
+    "title": "The Almost-Square",
+    "year": "2026",
+    "medium": "Geometry, unfinished",
+    "duration": "Ongoing",
+    "outcome": "Approximately a square",
+    "category": "Almost Perfect",
+    "description": "A shape that keeps trying to become a square and remains, with great dignity, slightly wrong.",
+    "interaction": "square",
+    "image": "assets/images/exhibit-0003.png",
+    "imageAlt": "The Almost-Square displayed in a glowing glass museum case."
+  },
+  {
+    "id": "0004",
+    "title": "The Sock That Nearly Matched",
+    "year": "2023",
+    "medium": "Textile on marble",
+    "duration": "One laundry cycle",
+    "outcome": "Worn anyway",
+    "category": "Almost Alike",
+    "description": "Navy blue. Almost the same navy blue.",
+    "interaction": "socks",
+    "image": "assets/images/exhibit-0004.png",
+    "imageAlt": "The Sock That Nearly Matched displayed in a glowing glass museum case."
+  },
+  {
+    "id": "0005",
+    "title": "The Forgotten Password",
+    "year": "2026",
+    "medium": "Blurred text on glass",
+    "duration": "Since Tuesday",
+    "outcome": "Reset link requested",
+    "category": "Almost Remembered",
+    "description": "Eight characters, one capital letter, one symbol. Displayed blurred, as memory intended.",
+    "interaction": "password",
+    "image": "assets/images/exhibit-0005.png",
+    "imageAlt": "The Forgotten Password displayed in a glowing glass museum case."
+  },
+  {
+    "id": "0006",
+    "title": "The Notification From Nowhere",
+    "year": "2026",
+    "medium": "Haptic installation",
+    "duration": "One vibration",
+    "outcome": "Nothing to report",
+    "category": "Almost Important",
+    "description": "It vibrated once. Opening it revealed nothing, which was thorough.",
+    "interaction": "notification",
+    "image": "assets/images/exhibit-0006.png",
+    "imageAlt": "The Notification From Nowhere displayed in a glowing glass museum case."
+  },
+  {
+    "id": "0007",
+    "title": "The Door That Leads to Another Door",
+    "year": "2025",
+    "medium": "Architectural illusion",
+    "duration": "Forever, in smaller sizes",
+    "outcome": "Another door",
+    "category": "Almost There",
+    "description": "Each door is slightly smaller than the last. The museum has stopped counting.",
+    "interaction": "door",
+    "image": "assets/images/exhibit-0007.png",
+    "imageAlt": "The Door That Leads to Another Door displayed in a glass museum case."
+  },
+  {
+    "id": "0008",
+    "title": "The Almost Productive Afternoon",
+    "year": "2026",
+    "medium": "Audio installation, four hours condensed",
+    "duration": "4 hours, functionally 11 minutes",
+    "outcome": "One email drafted, not sent",
+    "category": "Almost Finished",
+    "description": "A recording of an afternoon that had every intention of being productive. It did not explain itself.",
+    "interaction": "afternoon",
+    "image": "assets/images/exhibit-0008.png",
+    "imageAlt": "The Almost Productive Afternoon displayed as a desk installation in a glass museum case."
+  },
+  {
+    "id": "almost-postcard",
+    "title": "The Almost Postcard",
+    "category": "Gift Shop",
+    "description": "A digital postcard that you can write, stamp, and address, but the Send button is permanently grayed out.",
+    "tooltip": "You were going to send this, weren't you?"
+  },
+  {
+    "id": "infinite-receipt",
+    "title": "The Infinite Receipt",
+    "category": "Gift Shop",
+    "description": "A printable receipt for a purchase you almost made, listing items like Courage and A Good Night's Sleep.",
+    "items": [
+      "Courage (Out of Stock)",
+      "A Good Night's Sleep (Backordered)"
+    ]
+  },
+  {
+    "id": "99-percent-discount",
+    "title": "The 99% Discount",
+    "category": "Gift Shop",
+    "description": "A coupon code for the Empty Room Subscription that expires 0.1 seconds before you can type it in."
+  },
+  {
+    "id": "whisper-wall",
+    "title": "The Whisper Wall",
+    "category": "Hall of Regrets",
+    "description": "An anonymous wall where posted regrets fade away into the void after 3 seconds.",
+    "interactive": true
+  },
+  {
+    "id": "sympathy-button",
+    "title": "The Sympathy Button",
+    "category": "Hall of Regrets",
+    "description": "A 'I Felt That' button that sends a silent, invisible sigh rather than a like.",
+    "interactive": true
+  },
+  {
+    "id": "void-chat",
+    "title": "The Void Chat",
+    "category": "Hall of Regrets",
+    "description": "A chat room where messages are delivered with a 24-hour delay.",
+    "interactive": true
+  },
+  {
+    "id": "unfinished-novel",
+    "title": "The Unfinished Novel",
+    "category": "Archives of Abandoned Projects",
+    "description": "A bookshelf filled with books that only have a cover and a title page. Clicking them reveals a trailing sentence.",
+    "interactive": true
+  },
+  {
+    "id": "half-painted-canvas",
+    "title": "The Half-Painted Canvas",
+    "category": "Archives of Abandoned Projects",
+    "description": "A digital canvas featuring a single brushstroke and a quiet prompt about what color came next.",
+    "interactive": true
+  },
+  {
+    "id": "404-gallery",
+    "title": "The 404 Gallery",
+    "category": "Archives of Abandoned Projects",
+    "description": "Frames displaying 'Image Not Found' that briefly hint at a faint outline if stared at long enough.",
+    "interactive": true
+  },
+  {
+    "id": "procrastinators-medal",
+    "title": "The Procrastinator's Medal",
+    "category": "Almost Achievements",
+    "description": "Awarded for opening the app and immediately closing it.",
+    "interactive": true
+  },
+  {
+    "id": "ghost-subscriber",
+    "title": "The Ghost Subscriber",
+    "category": "Almost Achievements",
+    "description": "Awarded for paying for the Empty Room Subscription for 6 months without ever entering the room.",
+    "interactive": true
+  },
+  {
+    "id": "almost-influencer",
+    "title": "The Almost Influencer",
+    "category": "Almost Achievements",
+    "description": "Awarded for taking a screenshot of an exhibit and never posting it.",
+    "interactive": true
+  },
+  {
+    "id": "almost-loading",
+    "title": "The Loading Screen",
+    "category": "Almost Navigation",
+    "description": "A progress bar that reaches 99% and resets to 0% with the text 'Just kidding. Welcome.'",
+    "interactive": true
+  },
+  {
+    "id": "almost-back-button",
+    "title": "The Back Button",
+    "category": "Almost Navigation",
+    "description": "A navigation mechanism where attempting to go back triggers a philosophical note about progress.",
+    "interactive": true
+  },
+  {
+    "id": "empty-box",
+    "title": "The Empty Box",
+    "category": "Physical Merch",
+    "description": "A premium physical box that arrives empty, containing a card about evaporated potential.",
+    "interactive": true
+  },
+  {
+    "id": "ninety-nine-percent-pin",
+    "title": "The 99% Pin",
+    "category": "Physical Merch",
+    "description": "A lapel pin shaped like a circle with a tiny gap in it. It never closes.",
+    "interactive": true
+  },
+  {
+    "id": "fog-of-forgetfulness",
+    "title": "Fog of Forgetfulness",
+    "category": "Weather of What If",
+    "description": "A thick mist that rolls in when visitors submit 'I forgot what I was going to say.'",
+    "interactive": true
+  },
+  {
+    "id": "light-drizzle",
+    "title": "Light Drizzle of Disappointment",
+    "category": "Weather of What If",
+    "description": "A soft rain that falls when the 'Admire' button is pressed repeatedly.",
+    "interactive": true
+  },
+  {
+    "id": "eclipse-of-ennui",
+    "title": "Eclipse of Ennui",
+    "category": "Weather of What If",
+    "description": "An atmospheric dimming to near-total darkness when the clock strikes 3 AM local time.",
+    "interactive": true
+  },
+  {
+    "id": "compliment-generator",
+    "title": "The Compliment Generator",
+    "category": "Interactive Features",
+    "description": "A button that offers polite, backhanded compliments instead of standard praise when clicked.",
+    "interactive": true
+  },
+  {
+    "id": "popularity-contest",
+    "title": "The Exhibit Popularity Contest",
+    "category": "Leaderboards",
+    "description": "A contest where view counters always settle on zero, nothing trends, and everything ties at the bottom.",
+    "interactive": true
+  },
+  {
+    "id": "almost-rewards",
+    "title": "The Almost Rewards Loyalty Program",
+    "category": "Loyalty Program",
+    "description": "A tiered loyalty system featuring a bitten bronze badge, a 99% frozen silver progress bar, an unsent gold draft email, and a platinum plaque exhibit.",
+    "interactive": true
+  },
+  {
+    "id": "almost-gift",
+    "title": "The Almost Gift Feature",
+    "category": "Interactive Features",
+    "description": "Send a gift to a friend that always turns out to be a 0% coupon, a late birthday reminder, a vague thank-you card, or a short-stopping virtual hug.",
+    "interactive": true
+  },
+  {
+    "id": "almost-notifications",
+    "title": "The Almost Notifications",
+    "category": "Interactive Features",
+    "description": "Push notifications that arrive at the worst possible times and say nothing useful.",
+    "interactive": true
+  },
+  {
+    "id": "almost-search-bar",
+    "title": "The Almost Search Bar",
+    "category": "Interactive Features",
+    "description": "A search function that never finds what you are looking for, complete with teasing suggestions and missing results.",
+    "interactive": true
+  },
+  {
+    "id": "almost-multiplayer",
+    "title": "The Almost Multiplayer Mode",
+    "category": "Multiplayer Features",
+    "description": "An illusory multiplayer experience featuring unreceived invites, frozen cursors, permanently pending collaborative exhibits, and eternal typing indicators.",
+    "interactive": true
+  },
+  {
+    "id": "almost-feedback-form",
+    "title": "The Almost Feedback Form",
+    "category": "Interactive Features",
+    "description": "A post-session feedback form featuring an un-routable slider, a character-clipped text box, an 'I Almost Would' recommendation option, and an unread submission response.",
+    "interactive": true
+  },
+  {
+    "id": "docent-chatbot",
+    "title": "The Docent Chatbot (Margaret)",
+    "category": "Interactive Features",
+    "description": "A floating chat with Margaret, a 40-year veteran who never fully answers anything and regularly loses her train of thought.",
+    "interactive": true
+  },
+  {
+    "id": "almost-audio-guide",
+    "title": "The Almost Audio Guide",
+    "category": "Audio Experience",
+    "description": "A 4-hour and 47-minute audio tour narrated by an unimpressed British gentleman, ending in absolute silence.",
+    "interactive": true
+  },
+  {
+    "id": "almost-gift-shop",
+    "title": "The Almost Gift Shop",
+    "category": "Merchandise",
+    "description": "An exquisite store where every item is sold out, unavailable, or priced in unrecognized currencies.",
+    "interactive": true
+  },
+  {
+    "id": "almost-membership-tiers",
+    "title": "The Almost Membership Tiers",
+    "category": "Memberships",
+    "description": "Commitment tiers ranging from an empty room with a 0.2% temperature shift to a silent phone call from Margaret.",
+    "interactive": true
+  },
+  {
+    "id": "almost-calendar",
+    "title": "The Almost Calendar",
+    "category": "Events",
+    "description": "An events page of lectures and galas that are perpetually postponed, cancelled, or almost confirmed.",
+    "interactive": true
+  },
+  {
+    "id": "0009",
+    "title": "The Rose That Almost Arrived",
+    "year": "2026",
+    "medium": "Botanical delivery, interrupted",
+    "duration": "Until the vase is dusted",
+    "outcome": "Address incomplete",
+    "category": "Almost Received",
+    "description": "A single rose preserved at the exact moment the delivery address became suddenly uncertain.",
+    "interactive": true,
+    "image": "assets/images/exhibit-0009.png",
+    "imageAlt": "The Rose That Almost Arrived displayed in a glass museum case."
+  },
+  {
+    "id": "0010",
+    "title": "The Unopened Invitation",
+    "year": "2025",
+    "medium": "Gold leaf on sealed paper",
+    "duration": "One social season",
+    "outcome": "Maybe next time",
+    "category": "Almost Attended",
+    "description": "An invitation to an evening that would have changed everything, had anyone opened it before Thursday.",
+    "interactive": true,
+    "image": "assets/images/exhibit-0010.png",
+    "imageAlt": "The Unopened Invitation displayed in a glass museum case."
+  },
+  {
+    "id": "0011",
+    "title": "The Applause That Started Too Late",
+    "year": "2026",
+    "medium": "Acoustic installation, delayed clapping",
+    "duration": "Seven seconds",
+    "outcome": "Polite confusion",
+    "category": "Almost Celebrated",
+    "description": "A room that remembers to applaud only after the important moment has quietly left.",
+    "interactive": true,
+    "image": "assets/images/exhibit-0011.png",
+    "imageAlt": "The Applause That Started Too Late displayed in a glowing glass museum case."
+  },
+  {
+    "id": "0012",
+    "title": "The Perfect Reply, Three Hours Later",
+    "year": "2024",
+    "medium": "Text message on smoked glass",
+    "duration": "One missed window",
+    "outcome": "Seen at 2:14 AM",
+    "category": "Almost Said",
+    "description": "A flawless response, preserved in its natural habitat: the notes app, long after it could help.",
+    "interactive": true,
+    "image": "assets/images/exhibit-0012.png",
+    "imageAlt": "The Perfect Reply, Three Hours Later displayed as a delayed message in a glowing glass museum case."
+  },
+  {
+    "id": "0013",
+    "title": "The Subscriber Empty Room",
+    "year": "2026",
+    "medium": "Atmospheric installation",
+    "duration": "Six months, renewable",
+    "outcome": "Room remains empty",
+    "category": "Almost Exclusive",
+    "description": "A private room reserved for subscribers who have paid faithfully but never quite entered.",
+    "interactive": true,
+    "image": "assets/images/exhibit-0013.png",
+    "imageAlt": "The Subscriber Empty Room displayed as an atmospheric empty gallery in a glowing glass museum case."
+  },
+  {
+    "id": "0014",
+    "title": "The Photograph Before the Moment",
+    "year": "2025",
+    "medium": "Silver gelatin, anticipatory exposure",
+    "duration": "1/125 of a second",
+    "outcome": "Nothing to remember",
+    "category": "Almost Remembered",
+    "description": "A photograph taken one instant before anything worth photographing happened.",
+    "interactive": true,
+    "image": "assets/images/exhibit-0014.png",
+    "imageAlt": "The Photograph Before the Moment displayed as a photograph in a glowing glass museum case."
+  }
+]

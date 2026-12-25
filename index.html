@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Museum of Almost — Preserving what never mattered.</title>
+  <meta name="description" content="A luxury digital museum dedicated to things that almost happened, but didn't.">
+  <meta name="theme-color" content="#070405">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Cormorant Garamond (display) + Inter (body). Georgia / system fonts are the fallback. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/museum-nav.css">
+</head>
+<body class="is-landing">
+  <a class="skip-link" href="#hall">Skip to the main hall</a>
+
+  <!-- Atmosphere layers: floating dust + cursor glitter (canvas), film grain, the occasional whisper -->
+  <canvas id="atmosphere" class="atmosphere" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <p id="whisper" class="whisper" aria-hidden="true">But why?</p>
+
+  <!-- ============ LANDING ============ -->
+  <section id="landing" class="landing" aria-labelledby="landing-title">
+    <div class="landing__curtain landing__curtain--left" aria-hidden="true"></div>
+    <div class="landing__curtain landing__curtain--right" aria-hidden="true"></div>
+    <div class="landing__light" aria-hidden="true"></div>
+
+    <div class="landing__content">
+      <h1 id="landing-title" class="landing__title"><span>The Museum</span><span>of Almost</span></h1>
+      <span class="landing__ornament" aria-hidden="true"></span>
+      <p class="landing__subtitle">“Preserving what never mattered.”</p>
+      <button type="button" id="enter-button" class="btn-enter" data-action="enter" data-hesitate="900">
+        <span class="btn-enter__label">Enter the museum</span>
+      </button>
+      <p class="landing__note">Admission is free. Outcomes are not included.</p>
+    </div>
+  </section>
+
+  <!-- ============ MUSEUM ============ -->
+  <div id="museum" class="museum" hidden>
+
+    <header class="museum-bar">
+      <button type="button" class="icon-btn" data-action="leave" data-hesitate="500" aria-label="Leave the museum and return to the entrance">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+      <a class="museum-bar__title" href="#hall" data-action="goto" data-target="hall" data-hesitate="300">The Museum of Almost</a>
+      <div class="museum-bar__right">
+        <button type="button" class="icon-btn" data-action="open-notification" data-hesitate="120" aria-label="Notifications">
+          <span aria-hidden="true">🔔</span><span class="icon-badge">1</span>
+        </button>
+        <button type="button" class="icon-btn" data-action="open-settings" data-hesitate="180" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" data-action="open-help" data-hesitate="120" aria-label="Help">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 2"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MUSEUM NAVIGATION RAIL — the museum's real navigation, on the left on desktop, a scrolling strip on the bottom on phones -->
+    <nav id="rail" class="rail" aria-label="Museum navigation">
+      <button type="button" class="rail__item" data-action="goto" data-target="hall" data-hesitate="260" aria-label="Home">
+        <svg class="rail__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 11l8-6 8 6v8H4z"/><path d="M10 19v-5h4v5"/></svg>
+        <span class="rail__label">Home</span>
+        <span class="rail__tip"><strong>Home</strong><em>Return to the main hall</em></span>
+      </button>
+      <button type="button" class="rail__item" data-action="goto" data-target="archive" data-hesitate="260" aria-label="Collection">
+        <svg class="rail__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 15l4-4 4 3 4-5 4 6"/></svg>
+        <span class="rail__label">Collection</span>
+        <span class="rail__tip"><strong>Collection</strong><em>Browse the permanent collection</em></span>
+      </button>
+      <button type="button" class="rail__item" data-action="open-search" data-hesitate="180" aria-label="Search">
+        <svg class="rail__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="rail__label">Search</span>
+        <span class="rail__tip"><strong>Search</strong><em>Search the collection</em></span>
+      </button>
+      <button type="button" class="rail__item" data-action="goto" data-target="map" data-hesitate="260" aria-label="Map">
+        <svg class="rail__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+        <span class="rail__label">Map</span>
+        <span class="rail__tip"><strong>Map</strong><em>Lose yourself somewhere else</em></span>
+      </button>
+      <button type="button" class="rail__item" data-action="open-archive" data-hesitate="220" aria-label="Archive">
+        <svg class="rail__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h7l2 2h9v10H3z"/></svg>
+        <span class="rail__label">Archive</span>
+        <span class="rail__tip"><strong>Archive</strong><em>Things that almost happened</em></span>
+      </button>
+      <button type="button" class="rail__item" data-action="open-submit" data-hesitate="220" aria-label="Submit an Almost">
+        <svg class="rail__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span class="rail__label">Submit</span>
+        <span class="rail__tip"><strong>Submit</strong><em>Preserve your almost</em></span>
+      </button>
+      <button type="button" class="rail__item" data-action="goto" data-target="visitor" data-hesitate="260" aria-label="Ticket">
+        <svg class="rail__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/></svg>
+        <span class="rail__label">Ticket</span>
+        <span class="rail__tip"><strong>Ticket</strong><em>Almost admission</em></span>
+      </button>
+      <button type="button" class="rail__item" data-action="open-audio" data-hesitate="220" aria-label="Audio Guide">
+        <svg class="rail__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/></svg>
+        <span class="rail__label">Audio</span>
+        <span class="rail__tip"><strong>Audio Guide</strong><em>Listen to nothing in particular</em></span>
+      </button>
+      <button type="button" class="rail__item" data-action="exit-museum" data-hesitate="220" aria-label="Exit">
+        <svg class="rail__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5M15 12H3"/></svg>
+        <span class="rail__label">Exit</span>
+        <span class="rail__tip"><strong>Exit</strong><em>Almost leave</em></span>
+      </button>
+      <button type="button" class="rail__item" data-action="goto" data-target="about" data-hesitate="260" aria-label="About">
+        <svg class="rail__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.2 1-1.2 2"/><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none"/></svg>
+        <span class="rail__label">About</span>
+        <span class="rail__tip"><strong>About</strong><em>What this all is, briefly</em></span>
+      </button>
+      <button type="button" class="rail__item" data-action="open-empty-room" data-hesitate="260" aria-label="Empty Room">
+        <svg class="rail__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
+        <span class="rail__label">Empty Room</span>
+        <span class="rail__tip"><strong>Empty Room</strong><em>Exclusive private collection</em></span>
+      </button>
+    </nav>
+
+    <main id="main">
+
+      <!-- MAIN HALL: the central exhibit -->
+      <section id="hall" class="hall" tabindex="-1" aria-labelledby="hall-title">
+        <h1 id="hall-title" class="sr-only">The Museum of Almost — Main Hall</h1>
+        <div class="hall__walls" aria-hidden="true">
+          <span class="frame frame--near-left"></span>
+          <span class="frame frame--far-left"></span>
+          <span class="frame frame--near-right"></span>
+          <span class="frame frame--far-right"></span>
+        </div>
+        <div class="hall__beam" aria-hidden="true"></div>
+
+        <div class="hall__stage">
+          <figure class="vitrine">
+            <div class="vitrine__reflect">
+              <div class="cube" tabindex="0" role="button" aria-label="Exhibit 0000, the loading bar. It never finishes." data-action="cube-click" data-hesitate="0">
+                <!-- Glass cube drawn in SVG (oblique view). The loading bar sits over the front face. -->
+                <svg class="cube__glass" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="glass-front" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#fff0d7" stop-opacity=".13"/><stop offset=".55" stop-color="#fff0d7" stop-opacity=".02"/><stop offset="1" stop-color="#fff0d7" stop-opacity=".08"/>
+                    </linearGradient>
+                    <linearGradient id="glass-top" x1="0" y1="1" x2="0" y2="0">
+                      <stop offset="0" stop-color="#e8cd8f" stop-opacity=".22"/><stop offset="1" stop-color="#e8cd8f" stop-opacity=".05"/>
+                    </linearGradient>
+                    <linearGradient id="glass-side" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#fff0d7" stop-opacity=".03"/><stop offset="1" stop-color="#fff0d7" stop-opacity=".14"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="100" y="40" width="260" height="260" fill="rgba(0,0,0,.35)" stroke="#c9a45c" stroke-opacity=".28"/>
+                  <polygon points="300,100 360,40 360,300 300,360" fill="url(#glass-side)" stroke="#c9a45c" stroke-opacity=".5"/>
+                  <polygon points="40,100 300,100 360,40 100,40" fill="url(#glass-top)" stroke="#c9a45c" stroke-opacity=".6"/>
+                  <rect x="40" y="100" width="260" height="260" fill="url(#glass-front)" stroke="#e8cd8f" stroke-opacity=".75" stroke-width="1.4"/>
+                  <path d="M58 118 L150 118 L58 210 Z" fill="#fff" fill-opacity=".05"/>
+                </svg>
+                <div class="cube__content">
+                  <p class="cube__percent">99%</p>
+                  <div class="loadbar" role="progressbar" aria-label="Loading, permanently" aria-valuemin="0" aria-valuemax="100" aria-valuenow="99" aria-valuetext="99 percent. It will not finish.">
+                    <span class="loadbar__fill"></span>
+                  </div>
+                  <p class="cube__label">Loading...</p>
+                </div>
+              </div>
+              <div class="pedestal" aria-hidden="true"></div>
+            </div>
+
+            <figcaption class="plaque-row">
+              <div class="plaque">
+                <p class="plaque__no">Exhibit No. 0000</p>
+                <h2 class="plaque__title">The Loading Bar Stuck at 99%</h2>
+                <p class="plaque__medium">Digital sculpture in light, 2024</p>
+                <dl class="plaque__facts">
+                  <div><dt>Estimated duration</dt><dd>Indefinite</dd></div>
+                  <div><dt>Practical outcome</dt><dd>None</dd></div>
+                </dl>
+              </div>
+              <div class="plaque plaque--tag">
+                <p class="plaque__no">Courtesy of</p>
+                <p class="plaque__medium">The Almost Archive</p>
+                <p class="plaque__note">Condition: almost complete.</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <p class="hall__status">Exhibit currently on display</p>
+          <p id="cube-message" class="cube-message" aria-live="polite"></p>
+          <div class="hall__links">
+            <a class="hall__continue" href="#archive" data-action="goto" data-target="archive" data-hesitate="400">Continue to the collection</a>
+            <button type="button" class="btn-plain btn-plain--ghost" data-action="audio-guide" data-hesitate="220">Listen to Audio Guide</button>
+          </div>
+          <p id="audio-guide-status" class="audio-guide__status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ARCHIVE: exhibits are rendered here by js/exhibits.js from data/exhibits.json -->
+      <section id="archive" class="section archive" tabindex="-1" aria-labelledby="archive-title">
+        <div class="wrap">
+          <h2 id="archive-title" class="section__title">The Permanent Collection</h2>
+          <span class="section__rule" aria-hidden="true"></span>
+          <p class="section__lead">A growing archive of almost-objects, one loading bar, and no conclusions. Please do not touch the exhibits. They will not respond.</p>
+          <div class="archive-intro" aria-hidden="true">
+            <span class="archive-intro__line"></span>
+            <span class="archive-intro__label">Rooms that nearly opened</span>
+            <span class="archive-intro__line"></span>
+          </div>
+          <ul id="exhibit-grid" class="exhibit-grid"></ul>
+        </div>
+      </section>
+
+      <!-- MUSEUM MAP: js/museum-map.js renders the wing-to-wing navigation -->
+      <section id="map" class="section map" tabindex="-1" aria-labelledby="map-title">
+        <div class="wrap">
+          <h2 id="map-title" class="section__title">Museum Map</h2>
+          <span class="section__rule" aria-hidden="true"></span>
+          <p class="section__lead">Five wings. One museum. Please consult the map; it will not help.</p>
+          <ul id="wing-grid" class="wing-grid">
+            <li><button type="button" class="wing" data-action="wing" data-wing="east" data-hesitate="260"><span class="wing__label">East Wing</span><span class="wing__note">You are here.</span></button></li>
+            <li><button type="button" class="wing" data-action="wing" data-wing="west" data-hesitate="260"><span class="wing__label">West Wing</span><span class="wing__note">You are here.</span></button></li>
+            <li><button type="button" class="wing" data-action="wing" data-wing="almost" data-hesitate="260"><span class="wing__label">Almost Archive</span><span class="wing__note">You are here.</span></button></li>
+            <li><button type="button" class="wing" data-action="wing" data-wing="private" data-hesitate="260"><span class="wing__label">Private Collection</span><span class="wing__note">You are here.</span></button></li>
+            <li><button type="button" class="wing wing--exit" data-action="exit-museum" data-hesitate="260"><span class="wing__label">Exit</span><span class="wing__note">Almost out.</span></button></li>
+          </ul>
+          <p id="map-message" class="modal-message" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="about" class="section about" tabindex="-1" aria-labelledby="about-title">
+        <div class="wrap wrap--narrow">
+          <h2 id="about-title" class="section__title">About the Museum</h2>
+          <span class="section__rule" aria-hidden="true"></span>
+          <p>The Museum of Almost preserves things that nearly happened: the message typed and never sent, the idea lost in the shower, the perfect reply that arrived three hours late.</p>
+          <p>It does not preserve things that happened. Those are someone else’s department.</p>
+        </div>
+      </section>
+
+      <section id="visitor" class="section visitor" tabindex="-1" aria-labelledby="visitor-title">
+        <div class="wrap wrap--narrow">
+          <h2 id="visitor-title" class="section__title">Visitor Register</h2>
+          <span class="section__rule" aria-hidden="true"></span>
+          <p id="visitor-line">Signing the register…</p>
+
+          <div class="ticket-block">
+            <button type="button" class="btn-plain" id="ticket-open" data-action="ticket-open" data-hesitate="220">Get Museum Ticket</button>
+            <form id="ticket-form" class="ticket-form" hidden>
+              <label class="ticket-form__field">Name
+                <input type="text" id="ticket-name" name="ticket-name" placeholder="As you'd like it remembered" required>
+              </label>
+              <label class="ticket-form__field">Visitor Type
+                <select id="ticket-type" name="ticket-type">
+                  <option>General Admission</option>
+                  <option>Almost VIP</option>
+                  <option>Repeat Visitor</option>
+                  <option>Professional Skeptic</option>
+                </select>
+              </label>
+              <button type="submit" class="btn-plain" data-hesitate="0">Generate Ticket</button>
+            </form>
+            <div id="ticket-result" class="ticket" hidden aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="museum-footer">
+      <p class="museum-footer__tagline">The Museum of Almost — preserving what never mattered.</p>
+      <div class="museum-footer__utilities">
+        <button type="button" class="btn-plain btn-plain--ghost" data-action="clean-museum" data-hesitate="220">Clean Museum</button>
+        <button type="button" class="btn-plain btn-plain--ghost" data-action="exit-museum" data-hesitate="220">Exit Museum</button>
+      </div>
+      <p class="museum-footer__small" id="footer-small">© 2026 The Museum of Almost. All rights nearly reserved.</p>
+    </footer>
+
+    <!-- Floating museum status bar -->
+    <div class="status-bar" aria-hidden="false">
+      <span class="status-bar__item">ROOM 0.999</span>
+      <span class="status-bar__sep" aria-hidden="true">·</span>
+      <span class="status-bar__item">EXHIBITS <strong>08</strong></span>
+      <span class="status-bar__sep" aria-hidden="true">·</span>
+      <span class="status-bar__item">ADMIRATIONS <strong id="status-admirations">0</strong></span>
+      <span class="status-bar__sep" aria-hidden="true">·</span>
+      <span class="status-bar__item status-bar__status">ALMOST OPEN</span>
+      <span class="status-bar__sep" aria-hidden="true">·</span>
+      <button type="button" class="status-bar__visitor" id="status-visitor" data-action="open-visitor-card" data-hesitate="120">VISITOR: ANONYMOUS</button>
+    </div>
+  </div>
+
+  <!-- ============ SEARCH OVERLAY ============ -->
+  <div id="search-overlay" class="search-overlay" hidden>
+    <div class="search-overlay__backdrop" data-action="close-search"></div>
+    <div class="search-overlay__panel" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <button type="button" class="icon-btn search-overlay__close" data-action="close-search" data-hesitate="150" aria-label="Close search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <h2 id="search-title" class="section__title">Search the Collection</h2>
+      <span class="section__rule" aria-hidden="true"></span>
+      <form id="search-form" class="search-form">
+        <input type="text" id="search-input" class="search-form__input" placeholder="Search the collection..." autocomplete="off">
+        <button type="submit" class="btn-plain" data-hesitate="0">Search</button>
+      </form>
+      <div id="search-sequence" class="search-sequence" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ============ EXHIBIT DETAIL MODAL ============ -->
+  <div id="exhibit-modal" class="exhibit-modal" hidden>
+    <div class="exhibit-modal__backdrop" data-action="close-modal"></div>
+    <div class="exhibit-modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="icon-btn exhibit-modal__close" data-action="close-modal" data-hesitate="120" aria-label="Return to gallery">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <div class="exhibit-modal__stage">
+        <div id="modal-glyph" class="modal-glyph" aria-hidden="true"></div>
+        <div id="modal-demo" class="modal-demo" aria-live="polite"></div>
+      </div>
+      <p id="modal-category" class="modal-category"></p>
+      <p id="modal-no" class="plaque__no"></p>
+      <h3 id="modal-title" class="plaque__title"></h3>
+      <p id="modal-medium" class="plaque__medium"></p>
+      <p id="modal-desc" class="plaque__desc"></p>
+      <dl class="plaque__facts">
+        <div><dt>Estimated duration</dt><dd id="modal-duration"></dd></div>
+        <div><dt>Practical outcome</dt><dd id="modal-outcome"></dd></div>
+      </dl>
+      <p id="modal-message" class="modal-message" aria-live="polite"></p>
+
+      <div class="modal-rating">
+        <p class="modal-rating__prompt">How would you rate this exhibit?</p>
+        <div class="stars" id="modal-stars" role="radiogroup" aria-label="Rate this exhibit">
+          <button type="button" class="star" data-action="rate" data-value="1" aria-label="1 star">★</button>
+          <button type="button" class="star" data-action="rate" data-value="2" aria-label="2 stars">★</button>
+          <button type="button" class="star" data-action="rate" data-value="3" aria-label="3 stars">★</button>
+          <button type="button" class="star" data-action="rate" data-value="4" aria-label="4 stars">★</button>
+          <button type="button" class="star" data-action="rate" data-value="5" aria-label="5 stars">★</button>
+        </div>
+        <p id="modal-rating-note" class="modal-rating__note" hidden>Thank you. Your rating will not affect anything.</p>
+      </div>
+
+      <div class="exhibit-modal__actions">
+        <button type="button" class="btn-plain" id="modal-admire" data-action="admire" data-hesitate="200">♡ Admire</button>
+        <button type="button" class="btn-plain btn-plain--ghost" data-action="close-modal" data-hesitate="200">Return to Gallery</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ EXIT MUSEUM (signature interaction) ============ -->
+  <div id="exit-modal" class="exit-modal" hidden>
+    <div class="exit-modal__backdrop" data-action="exit-cancel"></div>
+    <div class="exit-modal__panel" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+      <h2 id="exit-title" class="plaque__title">Are you certain you wish to leave?</h2>
+      <div id="exit-confirm" class="exit-modal__confirm">
+        <button type="button" class="btn-plain" data-action="exit-yes" data-hesitate="220">Yes</button>
+        <button type="button" class="btn-plain btn-plain--ghost" data-action="exit-cancel" data-hesitate="220">No</button>
+      </div>
+      <div id="exit-progress" class="exit-modal__progress" hidden>
+        <p id="exit-progress-label" class="exit-modal__label">Preparing your departure...</p>
+        <div class="loadbar loadbar--exit"><span class="loadbar__fill" id="exit-progress-fill"></span></div>
+        <p id="exit-progress-percent" class="exit-modal__percent">0%</p>
+      </div>
+      <p id="exit-message" class="modal-message" hidden>You almost left.</p>
+    </div>
+  </div>
+
+  <!-- ============ CLEAN MUSEUM ============ -->
+  <div id="clean-modal" class="exit-modal" hidden>
+    <div class="exit-modal__backdrop" data-action="clean-cancel"></div>
+    <div class="exit-modal__panel" role="dialog" aria-modal="true" aria-labelledby="clean-title">
+      <h2 id="clean-title" class="plaque__title">Cleaning the Museum</h2>
+      <p id="clean-label" class="exit-modal__label">Removing dust...</p>
+      <div class="loadbar loadbar--exit"><span class="loadbar__fill" id="clean-progress-fill"></span></div>
+      <p id="clean-progress-percent" class="exit-modal__percent">0%</p>
+      <p id="clean-message" class="modal-message" hidden>The dust has been carefully restored.</p>
+    </div>
+  </div>
+
+  <!-- ============ THE ALMOST ARCHIVE ============ -->
+  <div id="archive-modal" class="exit-modal" hidden>
+    <div class="exit-modal__backdrop" data-action="close-archive"></div>
+    <div class="exit-modal__panel" role="dialog" aria-modal="true" aria-labelledby="archive-modal-title">
+      <button type="button" class="icon-btn exhibit-modal__close" data-action="close-archive" data-hesitate="120" aria-label="Close the archive">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <h2 id="archive-modal-title" class="plaque__title">The Almost Archive</h2>
+      <p class="modal-category">Five categories. No conclusions.</p>
+      <ul id="archive-categories" class="wing-grid">
+        <li><button type="button" class="wing" data-action="archive-category" data-cat="Things Almost Remembered" data-hesitate="220"><span class="wing__label">Things Almost Remembered</span></button></li>
+        <li><button type="button" class="wing" data-action="archive-category" data-cat="Things Almost Finished" data-hesitate="220"><span class="wing__label">Things Almost Finished</span></button></li>
+        <li><button type="button" class="wing" data-action="archive-category" data-cat="Things Almost Sent" data-hesitate="220"><span class="wing__label">Things Almost Sent</span></button></li>
+        <li><button type="button" class="wing" data-action="archive-category" data-cat="Things Almost Important" data-hesitate="220"><span class="wing__label">Things Almost Important</span></button></li>
+        <li><button type="button" class="wing" data-action="archive-category" data-cat="Things Almost Opened" data-hesitate="220"><span class="wing__label">Things Almost Opened</span></button></li>
+      </ul>
+      <div id="archive-detail" class="archive-detail" hidden>
+        <p id="archive-detail-title" class="plaque__title"></p>
+        <p class="exit-modal__label">Archive status:</p>
+        <div class="loadbar loadbar--exit"><span class="loadbar__fill" style="width:99%"></span></div>
+        <p class="exit-modal__percent">99%</p>
+        <p class="modal-message">This archive is almost complete.</p>
+        <button type="button" class="btn-plain btn-plain--ghost" data-action="archive-back" data-hesitate="120">Back to Categories</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SUBMIT AN ALMOST ============ -->
+  <div id="submit-modal" class="exit-modal" hidden>
+    <div class="exit-modal__backdrop" data-action="close-submit"></div>
+    <div class="exit-modal__panel" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+      <button type="button" class="icon-btn exhibit-modal__close" data-action="close-submit" data-hesitate="120" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <h2 id="submit-modal-title" class="plaque__title">Submit an Almost</h2>
+      <form id="submit-form" class="ticket-form">
+        <label class="ticket-form__field">What almost happened?
+          <textarea id="submit-text" name="submit-text" rows="3" required placeholder="Describe your almost..."></textarea>
+        </label>
+        <label class="ticket-form__field">Category
+          <select id="submit-category" name="submit-category">
+            <option>Almost Sent</option>
+            <option>Almost Finished</option>
+            <option>Almost Remembered</option>
+            <option>Almost Decided</option>
+            <option>Almost Important</option>
+          </select>
+        </label>
+        <label class="ticket-form__field">Your Name (optional)
+          <input type="text" id="submit-name" name="submit-name" placeholder="As you'd like it remembered">
+        </label>
+        <button type="submit" class="btn-plain" data-hesitate="0">Preserve This Almost</button>
+      </form>
+      <div id="submit-sequence" class="search-sequence" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ============ AUDIO GUIDE ============ -->
+  <div id="audio-modal" class="exit-modal" hidden>
+    <div class="exit-modal__backdrop" data-action="close-audio"></div>
+    <div class="exit-modal__panel" role="dialog" aria-modal="true" aria-labelledby="audio-modal-title">
+      <button type="button" class="icon-btn exhibit-modal__close" data-action="close-audio" data-hesitate="120" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <p class="modal-category">Now Playing</p>
+      <h2 id="audio-modal-title" class="plaque__title">The Almost Productive Afternoon</h2>
+      <button type="button" class="btn-plain" id="audio-play-btn" data-action="play-audio-track" data-hesitate="0">▶ Play</button>
+      <p id="audio-modal-status" class="modal-message"></p>
+    </div>
+  </div>
+
+  <!-- ============ EMPTY ROOM ============ -->
+  <div id="empty-room-modal" class="exit-modal" hidden>
+    <div class="exit-modal__backdrop" data-action="close-empty-room"></div>
+    <div class="exit-modal__panel" role="dialog" aria-modal="true" aria-labelledby="empty-room-title">
+      <button type="button" class="icon-btn exhibit-modal__close" data-action="close-empty-room" data-hesitate="120" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <h2 id="empty-room-title" class="plaque__title">The Empty Room</h2>
+      <div id="empty-room-gate">
+        <p class="modal-category">Exclusive private collection.</p>
+        <p class="plaque__title">₹99 / month</p>
+        <button type="button" class="btn-plain" data-action="enter-empty-room" data-hesitate="260">Enter Private Room</button>
+      </div>
+      <div id="empty-room-interior" hidden>
+        <div id="empty-room-space" class="empty-room__space" aria-hidden="true"></div>
+        <p id="empty-room-message" class="modal-message" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ NOTIFICATION POPOVER ============ -->
+  <div id="notification-pop" class="notif-pop" hidden role="dialog" aria-modal="false" aria-label="Notification">
+    <p class="demo-notification__title">Museum of Almost</p>
+    <p id="notification-pop-text">You have a notification.</p>
+  </div>
+
+  <!-- ============ SETTINGS ============ -->
+  <div id="settings-modal" class="exit-modal" hidden>
+    <div class="exit-modal__backdrop" data-action="close-settings"></div>
+    <div class="exit-modal__panel" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <button type="button" class="icon-btn exhibit-modal__close" data-action="close-settings" data-hesitate="120" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <h2 id="settings-modal-title" class="plaque__title">Museum Settings</h2>
+      <div class="settings-list">
+        <div class="settings-row"><span>Lighting</span><button type="button" class="btn-plain btn-plain--ghost" data-action="settings-toggle" data-setting="lighting" data-hesitate="0">Cinematic</button></div>
+        <div class="settings-row"><span>Sound</span><button type="button" class="btn-plain btn-plain--ghost" data-action="settings-toggle" data-setting="sound" data-hesitate="0">Off</button></div>
+        <div class="settings-row"><span>Animation</span><button type="button" class="btn-plain btn-plain--ghost" data-action="settings-toggle" data-setting="animation" data-hesitate="0">Full</button></div>
+        <div class="settings-row"><span>Cursor</span><button type="button" class="btn-plain btn-plain--ghost" data-action="settings-toggle" data-setting="cursor" data-hesitate="0">Dust</button></div>
+        <div class="settings-row"><span>Motion</span><button type="button" class="btn-plain btn-plain--ghost" data-action="settings-toggle" data-setting="motion" data-hesitate="0">Full</button></div>
+      </div>
+      <p id="settings-message" class="modal-message"></p>
+      <div class="settings-reset">
+        <button type="button" class="btn-plain btn-plain--ghost" data-action="reset-museum" data-hesitate="180">Reset Museum</button>
+        <div id="reset-confirm" class="exit-modal__confirm" hidden>
+          <button type="button" class="btn-plain" data-action="reset-yes" data-hesitate="220">Yes</button>
+          <button type="button" class="btn-plain btn-plain--ghost" data-action="reset-cancel" data-hesitate="120">No</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HELP ============ -->
+  <div id="help-modal" class="exit-modal" hidden>
+    <div class="exit-modal__backdrop" data-action="close-help"></div>
+    <div class="exit-modal__panel" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+      <button type="button" class="icon-btn exhibit-modal__close" data-action="close-help" data-hesitate="120" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <h2 id="help-modal-title" class="plaque__title">How to Use the Museum</h2>
+      <ol class="help-list">
+        <li>Enter.</li>
+        <li>Admire.</li>
+        <li>Click things.</li>
+        <li>Regret it.</li>
+        <li>Continue.</li>
+      </ol>
+      <p class="modal-message">Further instructions are currently unavailable.</p>
+    </div>
+  </div>
+
+  <!-- ============ VISITOR CARD ============ -->
+  <div id="visitor-card-modal" class="exit-modal" hidden>
+    <div class="exit-modal__backdrop" data-action="close-visitor-card"></div>
+    <div class="exit-modal__panel" role="dialog" aria-modal="true" aria-labelledby="visitor-card-title">
+      <button type="button" class="icon-btn exhibit-modal__close" data-action="close-visitor-card" data-hesitate="120" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+      <h2 id="visitor-card-title" class="plaque__title">Visitor Card</h2>
+      <dl class="ticket__facts" id="visitor-card-facts"></dl>
+    </div>
+  </div>
+
+  <!-- Scripts: plain (non-module) so index.html also works when opened straight from disk. Order matters. -->
+  <script src="js/storage.js" defer></script>
+  <script src="js/exhibits.js" defer></script>
+  <script src="js/museum-map.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/museum-features.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <!-- 1. The Floating Docent Chatbot (Stays in its own corner container) -->
+<div id="museum-chatbot-container">
+  <button id="margaret-chat-toggle" type="button" aria-label="Open Ask a Docent chat">
+    <span class="docent-icon" aria-hidden="true"><span></span></span>
+    <span class="docent-label">Ask a Docent</span>
+    <span class="docent-name">Margaret</span>
+  </button>
+  <div id="margaret-chat-window">
+    <div class="margaret-header">
+      <span>Museum Docent: Margaret</span>
+    </div>
+    <div id="margaret-messages">
+      <div class="margaret-msg">
+        Margaret: "Hello. I have worked here for 40 years. What do you want?"
+      </div>
+    </div>
+    <div class="margaret-input-area">
+      <input type="text" id="margaret-input" placeholder="Type something almost meaningful..." autocomplete="off">
+    </div>
+  </div>
+</div>
+</body>
+</html>

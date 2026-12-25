@@ -1,0 +1,56 @@
+/* =========================================================
+   RESPONSIVE — mobile first. Base styles in style.css are the
+   phone layout; these rules add tablet / laptop / desktop.
+   ========================================================= */
+
+/* Phones */
+@media (max-width: 720px) {
+  .tabbar { display: flex; }
+  .museum { padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom)); }
+  .museum-bar__title { font-size: 0.78rem; letter-spacing: 0.2em; }
+  .frame--far-left, .frame--far-right { display: none; }
+  .frame--near-left { left: -2%; } .frame--near-right { right: -2%; }
+  .landing__curtain { width: 15vw; }
+  .btn-enter { width: 100%; max-width: 340px; padding-inline: 2.4rem; font-size: 1rem; letter-spacing: 0.2em; }
+  .hall { padding-bottom: 3rem; }
+}
+
+/* Tablets and up */
+@media (min-width: 721px) {
+  .plaque-row { grid-template-columns: 1.7fr 1fr; align-items: stretch; }
+}
+
+/* Laptops and desktops: a gallery, not a grid of identical cards */
+@media (min-width: 900px) {
+  .exhibit-grid { grid-template-columns: repeat(3, 1fr); }
+  .exhibit:nth-child(3n + 2) { margin-top: 3.5rem; }
+  .hall__stage { max-width: 720px; }
+}
+@media (min-width: 1200px) { :root { --gutter: 3rem; } }
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .plaque { padding: 0.9rem; }
+  .menu__link { font-size: 1.7rem; }
+}
+
+/* Short landscape screens: keep the landing centred without clipping */
+@media (max-height: 560px) and (orientation: landscape) {
+  .landing { align-items: start; overflow-y: auto; }
+  body.is-landing { overflow-y: auto; }
+  .landing__title { font-size: clamp(2rem, 8vh, 3.4rem); }
+  .btn-enter { margin-top: 1.4rem; }
+}
+
+/* Touch devices: no hover-only affordances, comfortably big targets */
+@media (hover: none) {
+  .icon-btn, .hall__continue, .menu__link { min-height: 48px; }
+  .btn-plain, .star, .wing { min-height: 44px; }
+}
+
+/* Phones: overlays and forms stay comfortable at narrow widths */
+@media (max-width: 480px) {
+  .exhibit-modal__panel, .search-overlay__panel, .exit-modal__panel { padding: 1.5rem 1.2rem; }
+  .search-form { flex-direction: column; }
+  .exhibit__buttons .btn-plain { min-width: 100%; }
+}
